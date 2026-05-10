@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Master Noodles · Huelva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:    #0e0c0c;
+      --bg2:   #161212;
+      --bg3:   #1e1818;
+      --red:   #e8001e;
+      --red2:  #ff1a35;
+      --gold:  #f5a800;
+      --text:  #ede8e3;
+      --muted: #7a6f6a;
+      --line:  rgba(232,0,30,0.15);
+      --line2: rgba(255,255,255,0.06);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden;}
+
+    /* ══ NAV ══ */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:1rem 4rem;
+      background:rgba(14,12,12,0.92);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line);
+    }
+    .logo{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.12em;color:var(--text);}
+    .logo span{color:var(--red);}
+    nav ul{list-style:none;display:flex;gap:2rem;align-items:center;}
+    nav ul a{color:var(--muted);text-decoration:none;font-size:.82rem;letter-spacing:.06em;transition:color .3s;}
+    nav ul a:hover{color:var(--text);}
+    .nav-btn{border:1px solid var(--red)!important;color:var(--red)!important;padding:.42rem 1.2rem;font-size:.78rem!important;letter-spacing:.1em!important;transition:background .3s,color .3s!important;}
+    .nav-btn:hover{background:var(--red)!important;color:#fff!important;}
+
+    /* ══ HERO ══ */
+    #hero{
+      min-height:100vh;display:flex;align-items:center;
+      padding:6rem 4rem 4rem;position:relative;overflow:hidden;
+    }
+    #hero::before{
+      content:'';position:absolute;inset:0;
+      background-image:
+        linear-gradient(rgba(232,0,30,0.05) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(232,0,30,0.05) 1px,transparent 1px);
+      background-size:50px 50px;pointer-events:none;
+    }
+    .h-glow{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none;}
+    .g1{width:700px;height:700px;background:rgba(232,0,30,0.1);top:-150px;right:-100px;}
+    .g2{width:400px;height:400px;background:rgba(245,168,0,0.05);bottom:0;left:20%;}
+
+    .hero-cnt{position:relative;z-index:2;max-width:700px;}
+    .h-tag{
+      display:inline-flex;align-items:center;gap:.6rem;
+      font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;
+      color:var(--red);margin-bottom:1.8rem;
+    }
+    .h-tag::before{content:'';width:2rem;height:1px;background:var(--red);}
+
+    .h-title{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(5rem,13vw,12rem);
+      line-height:.9;letter-spacing:.03em;
+      color:var(--text);margin-bottom:1.5rem;
+    }
+    .h-title .r{color:var(--red);}
+    .h-title .o{color:transparent;-webkit-text-stroke:2px var(--gold);}
+
+    .h-desc{font-size:1.05rem;line-height:1.75;color:var(--muted);max-width:430px;margin-bottom:2.5rem;}
+
+    .h-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+    .btn-r{background:var(--red);color:#fff;padding:.9rem 2.2rem;text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:background .3s,transform .2s;display:inline-block;}
+    .btn-r:hover{background:var(--red2);transform:translateY(-2px);}
+    .btn-o{border:1px solid var(--line2);color:var(--text);padding:.9rem 2.2rem;text-decoration:none;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;transition:border-color .3s,color .3s,transform .2s;display:inline-block;}
+    .btn-o:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px);}
+
+    /* stats hero */
+    .h-aside{
+      position:absolute;right:4rem;top:50%;transform:translateY(-50%);
+      display:flex;flex-direction:column;gap:1px;z-index:2;
+    }
+    .h-stat{
+      background:var(--bg2);border:1px solid var(--line);
+      padding:1.5rem 2rem;min-width:160px;
+      position:relative;overflow:hidden;
+    }
+    .h-stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);}
+    .h-stat:nth-child(2)::before{background:var(--gold);}
+    .hs-n{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:.05em;line-height:1;}
+    .hs-n sup{font-size:1.2rem;color:var(--red);}
+    .h-stat:nth-child(2) .hs-n sup{color:var(--gold);}
+    .hs-l{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;}
+
+    /* ══ BUFFET HERO ══ */
+    #buffet{
+      background:var(--bg2);
+      position:relative;overflow:hidden;
+    }
+    #buffet::before{
+      content:'BUFFET';
+      font-family:'Bebas Neue',sans-serif;
+      font-size:22rem;
+      color:var(--red);opacity:.03;
+      position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      white-space:nowrap;pointer-events:none;letter-spacing:.1em;
+    }
+
+    .buffet-inner{
+      position:relative;z-index:2;
+      padding:6rem 4rem;
+    }
+
+    .buffet-top{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:4rem;align-items:center;margin-bottom:5rem;
+    }
+
+    .buffet-badge{
+      display:inline-flex;align-items:center;gap:.6rem;
+      background:var(--red);
+      padding:.4rem 1.2rem;
+      font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+      margin-bottom:1.5rem;
+    }
+
+    .buffet-h{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(3rem,6vw,6rem);
+      letter-spacing:.04em;line-height:.92;
+      color:var(--text);margin-bottom:1.2rem;
+    }
+    .buffet-h span{color:var(--red);}
+
+    .buffet-sub{font-size:1rem;line-height:1.8;color:var(--muted);max-width:400px;}
+
+    /* precios buffet */
+    .buffet-prices{
+      display:grid;grid-template-columns:1fr 1fr;gap:1px;
+      background:var(--line);
+    }
+
+    .bp-card{
+      background:var(--bg3);
+      padding:2.5rem 2rem;
+      text-align:center;
+      position:relative;overflow:hidden;
+      transition:background .3s;
+    }
+    .bp-card::after{
+      content:'';position:absolute;top:0;left:0;right:0;height:3px;
+      background:var(--red);
+    }
+    .bp-card.gold::after{background:var(--gold);}
+    .bp-card:hover{background:#221c1c;}
+
+    .bp-who{
+      font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--muted);margin-bottom:1rem;
+    }
+    .bp-price{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:4.5rem;letter-spacing:.04em;
+      color:var(--red);line-height:1;
+    }
+    .bp-card.gold .bp-price{color:var(--gold);}
+    .bp-price sup{font-size:2rem;vertical-align:top;margin-top:.5rem;}
+    .bp-when{font-size:.78rem;color:var(--muted);margin-top:.6rem;line-height:1.5;}
+
+    /* incluye */
+    .buffet-includes{margin-top:5rem;}
+
+    .inc-title{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:2rem;letter-spacing:.08em;
+      color:var(--text);margin-bottom:2rem;
+      display:flex;align-items:center;gap:1rem;
+    }
+    .inc-title::after{content:'';flex:1;height:1px;background:var(--line2);}
+
+    /* categorías */
+    .cat-block{margin-bottom:3rem;}
+    .cat-name{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:1.2rem;letter-spacing:.15em;
+      color:var(--red);margin-bottom:1rem;
+      padding-bottom:.6rem;
+      border-bottom:1px solid var(--line);
+    }
+
+    .items-wrap{
+      display:flex;flex-wrap:wrap;gap:.5rem;
+    }
+    .item-tag{
+      background:var(--bg3);
+      border:1px solid var(--line2);
+      padding:.4rem .9rem;
+      font-size:.78rem;color:var(--muted);
+      transition:border-color .3s,color .3s;cursor:default;
+    }
+    .item-tag:hover{border-color:var(--red);color:var(--text);}
+
+    .buffet-note{
+      margin-top:2rem;
+      padding:1.2rem 1.5rem;
+      border-left:3px solid var(--gold);
+      background:rgba(245,168,0,0.05);
+      font-size:.82rem;color:var(--muted);line-height:1.7;
+    }
+    .buffet-note strong{color:var(--gold);}
+
+    /* ══ CARTA ══ */
+    #carta{padding:7rem 4rem;background:var(--bg);}
+
+    .sec-lbl{
+      font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+      color:var(--red);display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;
+    }
+    .sec-lbl::before{content:'';width:1.5rem;height:1px;background:var(--red);}
+
+    .sec-h{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(2.4rem,5vw,4.5rem);
+      letter-spacing:.04em;line-height:.95;color:var(--text);
+    }
+
+    .carta-top{
+      display:flex;justify-content:space-between;align-items:flex-end;
+      margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--line2);
+    }
+
+    .tabs{display:flex;}
+    .tab{
+      background:none;border:1px solid var(--line2);border-right:none;
+      color:var(--muted);padding:.55rem 1.3rem;
+      font-family:'Inter',sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+      cursor:pointer;transition:all .25s;
+    }
+    .tab:last-child{border-right:1px solid var(--line2);}
+    .tab.on{background:var(--red);color:#fff;border-color:var(--red);font-weight:600;}
+    .tab:hover:not(.on){background:var(--bg3);color:var(--text);}
+
+    .mp{display:none;}
+    .mp.on{display:flex;flex-direction:column;}
+
+    .mi{
+      display:grid;grid-template-columns:3rem 1fr auto;
+      align-items:center;gap:1.5rem;
+      padding:1.6rem 0;border-bottom:1px solid var(--line2);
+    }
+    .mi:last-child{border-bottom:none;}
+    .mi:hover .mi-name{color:var(--red);}
+
+    .mi-em{font-size:1.5rem;text-align:center;}
+    .mi-name{
+      font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.05em;
+      color:var(--text);margin-bottom:.3rem;transition:color .2s;
+    }
+    .mi-desc{font-size:.82rem;color:var(--muted);line-height:1.5;}
+    .mi-r{text-align:right;white-space:nowrap;}
+    .mi-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.05em;color:var(--red);display:block;margin-bottom:.3rem;}
+
+    .etq{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;display:inline-block;}
+    .etq-pop{background:rgba(232,0,30,.12);color:var(--red);}
+    .etq-veg{background:rgba(60,200,100,.12);color:#4ecb71;}
+    .etq-pic{background:rgba(245,168,0,.12);color:var(--gold);}
+
+    /* ══ NOSOTROS ══ */
+    #nosotros{
+      padding:7rem 4rem;background:var(--bg2);
+      display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+    }
+    .nos-desc{font-size:1rem;line-height:1.85;color:var(--muted);margin:1.5rem 0 2.5rem;}
+    .nos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);}
+    .nc{
+      background:var(--bg2);padding:2rem;transition:background .3s;
+      position:relative;overflow:hidden;
+    }
+    .nc::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,var(--red),transparent);
+      transform:scaleX(0);transform-origin:left;transition:transform .4s;
+    }
+    .nc:hover{background:var(--bg3);}
+    .nc:hover::after{transform:scaleX(1);}
+    .nc-i{font-size:2rem;margin-bottom:.8rem;}
+    .nc-t{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.06em;color:var(--text);margin-bottom:.4rem;}
+    .nc-d{font-size:.8rem;color:var(--muted);line-height:1.6;}
+
+    .pills{display:flex;flex-wrap:wrap;gap:.5rem;}
+    .pill{border:1px solid var(--line2);padding:.35rem .9rem;font-size:.75rem;color:var(--muted);letter-spacing:.06em;transition:border-color .3s,color .3s;cursor:default;}
+    .pill:hover{border-color:var(--red);color:var(--text);}
+
+    /* ══ RESEÑAS ══ */
+    #resenas{padding:7rem 4rem;background:var(--bg);}
+    .res-top{
+      display:grid;grid-template-columns:1fr auto;align-items:end;
+      margin-bottom:4rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line2);
+    }
+    .score-big{font-family:'Bebas Neue',sans-serif;font-size:6rem;letter-spacing:.04em;color:var(--text);line-height:1;}
+    .score-big span{color:var(--red);}
+    .score-stars{color:var(--red);font-size:1.1rem;margin:.2rem 0;}
+    .score-sub{font-size:.78rem;color:var(--muted);}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);}
+    .rev{background:var(--bg);padding:2.5rem;transition:background .3s;}
+    .rev:hover{background:var(--bg2);}
+    .rev::before{content:'"';font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--red);opacity:.15;line-height:1;display:block;margin-bottom:.3rem;}
+    .rev-stars{color:var(--red);font-size:.85rem;margin-bottom:.8rem;}
+    .rev-text{font-size:.88rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-style:italic;}
+    .rev-name{font-weight:600;font-size:.85rem;}
+    .rev-src{font-size:.7rem;color:var(--muted);margin-top:.2rem;}
+
+    /* ══ CONTACTO ══ */
+    #contacto{
+      padding:7rem 4rem;background:var(--bg2);
+      display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;
+    }
+    .con-items{margin-top:2.5rem;display:flex;flex-direction:column;gap:1px;background:var(--line2);}
+    .con-item{background:var(--bg2);display:flex;gap:1.5rem;align-items:flex-start;padding:1.8rem;transition:background .3s;}
+    .con-item:hover{background:var(--bg3);}
+    .con-lbl{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:.4rem;}
+    .con-val{font-size:.92rem;color:var(--muted);line-height:1.6;}
+    .con-val a{color:var(--text);text-decoration:none;transition:color .3s;}
+    .con-val a:hover{color:var(--red);}
+
+    .hor-table{margin-top:2rem;}
+    .hor-row{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--line2);font-size:.88rem;}
+    .hor-row:last-child{border-bottom:none;}
+    .hor-dia{color:var(--muted);}
+    .hor-hora{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.05em;}
+
+    .cta-strip{
+      margin-top:2.5rem;
+      background:var(--red);
+      padding:2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    }
+    .cta-txt{font-size:.9rem;font-weight:600;color:#fff;}
+    .cta-txt small{display:block;font-size:.75rem;opacity:.75;margin-top:.2rem;font-weight:300;}
+    .cta-call{background:#fff;color:var(--red);text-decoration:none;padding:.7rem 1.6rem;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:background .3s;white-space:nowrap;}
+    .cta-call:hover{background:#f0f0f0;}
+
+    /* ══ FOOTER ══ */
+    footer{
+      background:var(--bg);padding:2rem 4rem;
+      display:flex;justify-content:space-between;align-items:center;
+      border-top:1px solid var(--line2);
+    }
+    .f-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.1em;}
+    .f-logo span{color:var(--red);}
+    .f-nav{display:flex;gap:2rem;}
+    .f-nav a{color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.06em;transition:color .3s;}
+    .f-nav a:hover{color:var(--red);}
+    .f-copy{font-size:.72rem;color:var(--muted);opacity:.5;}
+
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    /* ══ MOBILE ══ */
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem;}nav ul{display:none;}
+      #hero{padding:5rem 1.5rem 3rem;}
+      .h-aside{position:static;transform:none;flex-direction:row;flex-wrap:wrap;gap:1px;margin-top:2.5rem;}
+      .h-stat{min-width:auto;flex:1;}
+      .buffet-inner{padding:4rem 1.5rem;}
+      .buffet-top{grid-template-columns:1fr;gap:2rem;}
+      .buffet-prices{grid-template-columns:1fr 1fr;}
+      #nosotros,#contacto{grid-template-columns:1fr;gap:3rem;padding:4rem 1.5rem;}
+      #carta,#resenas{padding:4rem 1.5rem;}
+      .carta-top{flex-direction:column;align-items:flex-start;gap:1.5rem;}
+      .tabs{flex-wrap:wrap;}
+      .mi{grid-template-columns:2.5rem 1fr;}
+      .mi-r{display:none;}
+      .reviews{grid-template-columns:1fr;}
+      .res-top{grid-template-columns:1fr;gap:1.5rem;}
+      footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem;}
+      .f-nav{flex-wrap:wrap;justify-content:center;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MASTER <span>NOODLES</span></div>
+  <ul>
+    <li><a href="#buffet">Buffet</a></li>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="tel:959469586" class="nav-btn">Llamar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-glow g1"></div>
+  <div class="h-glow g2"></div>
+  <div class="hero-cnt">
+    <div class="h-tag">Restaurante asiático · CC Holea · Huelva</div>
+    <h1 class="h-title">
+      <span class="r">MASTER</span><br>
+      <span class="o">NOODLES</span><br>
+      HUELVA
+    </h1>
+    <p class="h-desc">Woks, noodles, sushi y buffet libre a la carta. La mejor cocina asiática de Huelva, elaborada al momento con show cooking.</p>
+    <div class="h-btns">
+      <a href="#buffet" class="btn-r">🍱 Ver Buffet</a>
+      <a href="#carta" class="btn-o">Ver la carta</a>
+    </div>
+  </div>
+  <div class="h-aside">
+    <div class="h-stat">
+      <div class="hs-n">4.3<sup>★</sup></div>
+      <div class="hs-l">Google Maps</div>
+    </div>
+    <div class="h-stat">
+      <div class="hs-n">603<sup>+</sup></div>
+      <div class="hs-l">Reseñas</div>
+    </div>
+    <div class="h-stat">
+      <div class="hs-n">14<sup>€</sup></div>
+      <div class="hs-l">Buffet desde</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BUFFET ══════════════ -->
+<section id="buffet">
+  <div class="buffet-inner">
+
+    <!-- Cabecera -->
+    <div class="buffet-top">
+      <div class="reveal">
+        <div class="buffet-badge">🍜 Lo más pedido</div>
+        <h2 class="buffet-h">BUFFET<br>LIBRE<br><span>A LA CARTA</span></h2>
+        <p class="buffet-sub">Come todo lo que quieras de nuestra carta completa. Más de 80 platos entre entrantes, woks, noodles, arroces, sushi, makis y mucho más.</p>
+      </div>
+
+      <!-- Precios -->
+      <div class="buffet-prices reveal">
+        <div class="bp-card">
+          <div class="bp-who">Lunes a Viernes</div>
+          <div class="bp-price"><sup>€</sup>14<span style="font-size:2.5rem">,95</span></div>
+          <div class="bp-when">Precio por persona · Adulto</div>
+        </div>
+        <div class="bp-card gold">
+          <div class="bp-who">Sábados, Dom. y Festivos</div>
+          <div class="bp-price" style="color:var(--gold)"><sup>€</sup>16<span style="font-size:2.5rem">,95</span></div>
+          <div class="bp-when">Precio por persona · Adulto</div>
+        </div>
+        <div class="bp-card">
+          <div class="bp-who">Niños de 7 a 10 años</div>
+          <div class="bp-price"><sup>€</sup>10</div>
+          <div class="bp-when">Todos los días</div>
+        </div>
+        <div class="bp-card gold">
+          <div class="bp-who">Niños de 3 a 6 años</div>
+          <div class="bp-price" style="color:var(--gold)"><sup>€</sup>6</div>
+          <div class="bp-when">Todos los días</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Qué incluye -->
+    <div class="buffet-includes reveal">
+      <div class="inc-title">¿Qué incluye el buffet?</div>
+
+      <div class="cat-block">
+        <div class="cat-name">🥟 Para abrir el apetito</div>
+        <div class="items-wrap">
+          <span class="item-tag">Bao de Pollo Crispy</span>
+          <span class="item-tag">Bao de Langostino</span>
+          <span class="item-tag">Bao de Pato</span>
+          <span class="item-tag">Takoyaki (3 uds)</span>
+          <span class="item-tag">Edamame</span>
+          <span class="item-tag">Wantun Frito</span>
+          <span class="item-tag">Ensalada de Pollo</span>
+          <span class="item-tag">Gyozas de Pollo (3 uds)</span>
+          <span class="item-tag">Rollitos Vegetales (2 uds)</span>
+          <span class="item-tag">Rollitos de Pollo (2 uds)</span>
+          <span class="item-tag">Ensalada Wakame</span>
+          <span class="item-tag">Patatas Fritas</span>
+          <span class="item-tag">Bao (3 uds)</span>
+          <span class="item-tag">Xiaolongbao (3 uds)</span>
+          <span class="item-tag">Alitas de Pollo (3 uds)</span>
+          <span class="item-tag">Pan de Gambas</span>
+          <span class="item-tag">Pollo Rebozado</span>
+          <span class="item-tag">Samosas (4 uds)</span>
+        </div>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-name">🍚 Arroces, Carnes y Noodles</div>
+        <div class="items-wrap">
+          <span class="item-tag">Wok de Pollo</span>
+          <span class="item-tag">Wok de Ternera</span>
+          <span class="item-tag">Wok de Verduras Mixtas</span>
+          <span class="item-tag">Ternera Picante</span>
+          <span class="item-tag">Arroz con Pollo Teriyaki</span>
+          <span class="item-tag">Arroz con Huevo</span>
+          <span class="item-tag">Arroz con Verduras</span>
+          <span class="item-tag">Arroz Blanco</span>
+          <span class="item-tag">Pollo Gonbao</span>
+          <span class="item-tag">Pollo Agridulce</span>
+          <span class="item-tag">Pollo al Limón</span>
+          <span class="item-tag">Pollo Teriyaki</span>
+          <span class="item-tag">Noodles Vegetal</span>
+          <span class="item-tag">Noodles de Pollo</span>
+          <span class="item-tag">Udon de Ternera</span>
+          <span class="item-tag">Padthai de Ternera</span>
+        </div>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-name">🍣 Makis y Pokes</div>
+        <div class="items-wrap">
+          <span class="item-tag">Maki Atún (6 uds)</span>
+          <span class="item-tag">Maki Aguacate (6 uds)</span>
+          <span class="item-tag">Maki Salmón (6 uds)</span>
+          <span class="item-tag">Maki Surimi (6 uds)</span>
+          <span class="item-tag">Maki Anguila y Aguacate</span>
+          <span class="item-tag">Maki Queso (6 uds)</span>
+          <span class="item-tag">Maki Gambas (6 uds)</span>
+          <span class="item-tag">Poke Pollo Crispy</span>
+          <span class="item-tag">Poke Salmón</span>
+          <span class="item-tag">Poke Atún</span>
+          <span class="item-tag">Poke Vegano</span>
+        </div>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-name">🍱 Rolls Especiales</div>
+        <div class="items-wrap">
+          <span class="item-tag">Pollo Crispy</span>
+          <span class="item-tag">Spicy Pollo Crispy</span>
+          <span class="item-tag">Pollo Crispy con Panko</span>
+          <span class="item-tag">Salmón</span>
+          <span class="item-tag">Salmón con Wakame</span>
+          <span class="item-tag">Crispy Salmón</span>
+          <span class="item-tag">Crispy Sevillano</span>
+          <span class="item-tag">Pollo Crispy con Mayo</span>
+          <span class="item-tag">Salmón Mayo</span>
+          <span class="item-tag">Spicy Salmón</span>
+          <span class="item-tag">Philadelphia</span>
+          <span class="item-tag">Teriyaki</span>
+          <span class="item-tag">Ebi</span>
+          <span class="item-tag">Ebi Crispy</span>
+          <span class="item-tag">Ebi Crispy con Mayo</span>
+          <span class="item-tag">Spicy Ebi</span>
+          <span class="item-tag">Dragón</span>
+          <span class="item-tag">Spicy Surimi</span>
+          <span class="item-tag">Vegan</span>
+          <span class="item-tag">Ternera</span>
+          <span class="item-tag">Spicy Tuna</span>
+          <span class="item-tag">California (Surimi)</span>
+          <span class="item-tag">California Salmón</span>
+          <span class="item-tag">California Atún</span>
+          <span class="item-tag">Mixto Salmón</span>
+          <span class="item-tag">Mixto Atún</span>
+          <span class="item-tag">Mixto Aguacate y Queso</span>
+        </div>
+      </div>
+
+      <div class="cat-block">
+        <div class="cat-name">🍤 Temakis y Nigiris</div>
+        <div class="items-wrap">
+          <span class="item-tag">Temaki de Salmón</span>
+          <span class="item-tag">Temaki de Atún</span>
+          <span class="item-tag">Temaki Vegetal</span>
+          <span class="item-tag">Nigiri de Atún (2 uds)</span>
+          <span class="item-tag">Nigiri de Salmón (2 uds)</span>
+          <span class="item-tag">Nigiri de Ebi (2 uds)</span>
+          <span class="item-tag">Nigiri de Aguacate (2 uds)</span>
+          <span class="item-tag">Nigiri de Salmón Flameado</span>
+          <span class="item-tag">Nigiri de Atún Flameado</span>
+        </div>
+      </div>
+
+      <div class="buffet-note">
+        <strong>⚠️ Alergias e intolerancias:</strong> En caso de alergias o intolerancias, se puede adaptar mediante previo aviso. Consúltanos al hacer tu reserva. · La bebida no está incluida en el precio del buffet.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA À LA CARTE -->
+<section id="carta">
+  <div class="carta-top">
+    <div>
+      <div class="sec-lbl">Carta individual</div>
+      <h2 class="sec-h reveal">TAMBIÉN<br>A LA CARTA.</h2>
+    </div>
+    <div class="tabs">
+      <button class="tab on" onclick="showM('noodles',this)">Noodles</button>
+      <button class="tab" onclick="showM('sushi',this)">Sushi</button>
+      <button class="tab" onclick="showM('entrantes',this)">Entrantes</button>
+      <button class="tab" onclick="showM('wok',this)">Wok</button>
+    </div>
+  </div>
+
+  <div class="mp on" id="m-noodles">
+    <div class="mi"><div class="mi-em">🦆</div><div><div class="mi-name">Noodles de Pato Laqueado</div><div class="mi-desc">Fideos salteados con pato laqueado, verduras crujientes y salsa hoisin.</div></div><div class="mi-r"><span class="mi-price">12,90€</span><span class="etq etq-pop">⭐ Popular</span></div></div>
+    <div class="mi"><div class="mi-em">🍤</div><div><div class="mi-name">Pad Thai de Gambas</div><div class="mi-desc">Fideos de arroz, gambas, huevo, brotes de soja, cacahuetes y lima.</div></div><div class="mi-r"><span class="mi-price">11,90€</span><span class="etq etq-pic">🌶 Picante</span></div></div>
+    <div class="mi"><div class="mi-em">🥦</div><div><div class="mi-name">Noodles Vegetal</div><div class="mi-desc">Fideos integrales con verduras de temporada, tofu y salsa de ostras vegetariana.</div></div><div class="mi-r"><span class="mi-price">9,90€</span><span class="etq etq-veg">🌱 Vegano</span></div></div>
+    <div class="mi"><div class="mi-em">🐟</div><div><div class="mi-name">Yakisoba de Salmón</div><div class="mi-desc">Fideos yakisoba con salmón fresco, pimiento y salsa yakisoba tradicional.</div></div><div class="mi-r"><span class="mi-price">12,50€</span><span class="etq etq-pop">⭐ Popular</span></div></div>
+    <div class="mi"><div class="mi-em">🍗</div><div><div class="mi-name">Noodles de Pollo Teriyaki</div><div class="mi-desc">Fideos de huevo con pollo en salsa teriyaki, sésamo tostado y cebollino.</div></div><div class="mi-r"><span class="mi-price">10,50€</span></div></div>
+  </div>
+
+  <div class="mp" id="m-sushi">
+    <div class="mi"><div class="mi-em">🍣</div><div><div class="mi-name">Sushi Mix (12 piezas)</div><div class="mi-desc">Selección de nigiris y makis: salmón, atún, langostino y aguacate.</div></div><div class="mi-r"><span class="mi-price">13,90€</span><span class="etq etq-pop">⭐ Popular</span></div></div>
+    <div class="mi"><div class="mi-em">🥑</div><div><div class="mi-name">Maki Aguacate & Pepino</div><div class="mi-desc">6 piezas con aguacate cremoso, pepino fresco y sésamo negro.</div></div><div class="mi-r"><span class="mi-price">7,50€</span><span class="etq etq-veg">🌱 Vegano</span></div></div>
+    <div class="mi"><div class="mi-em">🦐</div><div><div class="mi-name">Nigiri de Langostino</div><div class="mi-desc">4 nigiris de langostino fresco sobre arroz aderezado. Con wasabi y jengibre.</div></div><div class="mi-r"><span class="mi-price">8,50€</span></div></div>
+    <div class="mi"><div class="mi-em">🌶️</div><div><div class="mi-name">Spicy Tuna Roll</div><div class="mi-desc">Atún, aguacate, sésamo y spicy mayo. Toque picante equilibrado.</div></div><div class="mi-r"><span class="mi-price">9,90€</span><span class="etq etq-pic">🌶 Picante</span></div></div>
+  </div>
+
+  <div class="mp" id="m-entrantes">
+    <div class="mi"><div class="mi-em">🥟</div><div><div class="mi-name">Rollitos Vegetales</div><div class="mi-desc">Rollitos crujientes rellenos de verduras salteadas con salsa agridulce.</div></div><div class="mi-r"><span class="mi-price">5,90€</span><span class="etq etq-veg">🌱 Vegano</span></div></div>
+    <div class="mi"><div class="mi-em">🥟</div><div><div class="mi-name">Gyozas de Pollo (3 uds)</div><div class="mi-desc">Gyozas al vapor y plancha rellenas de pollo con salsa ponzu.</div></div><div class="mi-r"><span class="mi-price">6,90€</span><span class="etq etq-pop">⭐ Popular</span></div></div>
+    <div class="mi"><div class="mi-em">🍗</div><div><div class="mi-name">Alitas de Pollo (3 uds)</div><div class="mi-desc">Alitas crujientes al horno con salsa teriyaki o picante a elegir.</div></div><div class="mi-r"><span class="mi-price">6,50€</span></div></div>
+    <div class="mi"><div class="mi-em">🥮</div><div><div class="mi-name">Xiaolongbao (3 uds)</div><div class="mi-desc">Bollitos al vapor rellenos de cerdo y caldo. La auténtica receta shangainesa.</div></div><div class="mi-r"><span class="mi-price">7,50€</span><span class="etq etq-pop">⭐ Popular</span></div></div>
+  </div>
+
+  <div class="mp" id="m-wok">
+    <div class="mi"><div class="mi-em">🥩</div><div><div class="mi-name">Wok de Ternera</div><div class="mi-desc">Ternera tierna con pimientos, brócoli y salsa de ostras. Con arroz blanco.</div></div><div class="mi-r"><span class="mi-price">11,90€</span><span class="etq etq-pop">⭐ Popular</span></div></div>
+    <div class="mi"><div class="mi-em">🍗</div><div><div class="mi-name">Wok de Pollo</div><div class="mi-desc">Pollo con verduras frescas y salsa de ostras. Elaborado al momento.</div></div><div class="mi-r"><span class="mi-price">10,50€</span></div></div>
+    <div class="mi"><div class="mi-em">🌶️</div><div><div class="mi-name">Ternera Picante</div><div class="mi-desc">Ternera con verduras y salsa picante. Para los valientes.</div></div><div class="mi-r"><span class="mi-price">11,90€</span><span class="etq etq-pic">🌶 Picante</span></div></div>
+    <div class="mi"><div class="mi-em">🥦</div><div><div class="mi-name">Wok de Verduras Mixtas</div><div class="mi-desc">Verduras mixtas con salsa de ostras. Opción 100% vegetariana.</div></div><div class="mi-r"><span class="mi-price">9,50€</span><span class="etq etq-veg">🌱 Vegano</span></div></div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="reveal">
+    <div class="sec-lbl">Sobre nosotros</div>
+    <h2 class="sec-h">ASIA<br>COMPLETA<br>EN HUELVA.</h2>
+    <p class="nos-desc">Especialistas en woks y noodles elaborados al momento con show cooking. Más de 80 platos entre los que elegir, con opciones veganas, sin gluten y aptas para celíacos. En el CC Holea, en el corazón de Huelva.</p>
+    <div class="pills">
+      <span class="pill">🌿 100% Fresco</span>
+      <span class="pill">🔥 Show Cooking</span>
+      <span class="pill">🌱 Vegano friendly</span>
+      <span class="pill">🌾 Sin Gluten</span>
+      <span class="pill">👨‍👩‍👧 Familias</span>
+      <span class="pill">🛵 Para llevar</span>
+    </div>
+  </div>
+  <div class="nos-grid reveal">
+    <div class="nc"><div class="nc-i">🇯🇵</div><div class="nc-t">Japonesa</div><div class="nc-d">Sushi, nigiris, makis y ramen.</div></div>
+    <div class="nc"><div class="nc-i">🇨🇳</div><div class="nc-t">China</div><div class="nc-d">Woks, dim sum y noodles.</div></div>
+    <div class="nc"><div class="nc-i">🇰🇷</div><div class="nc-t">Coreana</div><div class="nc-d">Pollo gochujang y bulgogi.</div></div>
+    <div class="nc"><div class="nc-i">🇹🇭</div><div class="nc-t">Tailandesa</div><div class="nc-d">Pad thai y curry rojo.</div></div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas">
+  <div class="res-top reveal">
+    <div>
+      <div class="sec-lbl">Lo que dicen</div>
+      <h2 class="sec-h">603 PERSONAS<br>YA HAN HABLADO.</h2>
+    </div>
+    <div>
+      <div class="score-big">4.3<span>★</span></div>
+      <div class="score-stars">★★★★☆</div>
+      <div class="score-sub">603 reseñas en Google Maps</div>
+    </div>
+  </div>
+  <div class="reviews">
+    <div class="rev reveal"><div class="rev-stars">★★★★★</div><div class="rev-text">El buffet es una auténtica pasada. Por menos de 15€ comes todo lo que quieres de una carta impresionante. Lo del sushi y los rolls especiales es de otro nivel.</div><div class="rev-name">María G.</div><div class="rev-src">Google Reviews</div></div>
+    <div class="rev reveal"><div class="rev-stars">★★★★★</div><div class="rev-text">Fui con mi familia y quedamos todos encantados. El show cooking es espectacular. Las opciones para niños están muy bien y los precios son muy razonables.</div><div class="rev-name">Carlos R.</div><div class="rev-src">Google Reviews</div></div>
+    <div class="rev reveal"><div class="rev-stars">★★★★☆</div><div class="rev-text">El sushi tiene un toque especial que no he probado en ningún sitio. Los rolls especiales son increíbles. Sitio de referencia en Holea sin duda ninguna.</div><div class="rev-name">Laura P.</div><div class="rev-src">Google Reviews</div></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="reveal">
+    <div class="sec-lbl">Encuéntranos</div>
+    <h2 class="sec-h">VEN A<br>VISITARNOS.</h2>
+    <div class="con-items">
+      <div class="con-item"><div>📍</div><div><div class="con-lbl">Dirección</div><div class="con-val">Ronda Exterior Zona Sur, S/N<br>CC Holea, Planta 0 · 21007 Huelva</div></div></div>
+      <div class="con-item"><div>📞</div><div><div class="con-lbl">Teléfono</div><div class="con-val"><a href="tel:959469586">959 46 95 86</a></div></div></div>
+      <div class="con-item"><div>📸</div><div><div class="con-lbl">Instagram</div><div class="con-val"><a href="https://instagram.com/masternoodleshuelva" target="_blank">@masternoodleshuelva</a></div></div></div>
+      <div class="con-item"><div>🚗</div><div><div class="con-lbl">Aparcamiento</div><div class="con-val">+2.200 plazas gratuitas en CC Holea</div></div></div>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="sec-lbl">Horario</div>
+    <h2 class="sec-h">ABIERTO<br>CADA DÍA.</h2>
+    <div class="hor-table">
+      <div class="hor-row"><span class="hor-dia">Lunes – Viernes</span><span class="hor-hora">12:30 – 00:00</span></div>
+      <div class="hor-row"><span class="hor-dia">Sábado</span><span class="hor-hora">12:30 – 00:00</span></div>
+      <div class="hor-row"><span class="hor-dia">Domingo</span><span class="hor-hora">12:30 – 00:00</span></div>
+      <div class="hor-row"><span class="hor-dia">Festivos</span><span class="hor-hora">12:30 – 00:00</span></div>
+    </div>
+    <div class="cta-strip">
+      <div class="cta-txt">¿Reservas o pedidos?<small>Llámanos directamente</small></div>
+      <a href="tel:959469586" class="cta-call">📞 Llamar ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">MASTER <span>NOODLES</span></div>
+  <div class="f-nav">
+    <a href="#buffet">Buffet</a>
+    <a href="#carta">Carta</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://instagram.com/masternoodleshuelva" target="_blank">Instagram</a>
+  </div>
+  <div class="f-copy">© 2025 Master Noodles · CC Holea, Huelva</div>
+</footer>
+
+<script>
+  function showM(name, btn) {
+    document.querySelectorAll('.mp').forEach(p => p.classList.remove('on'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+    document.getElementById('m-' + name).classList.add('on');
+    btn.classList.add('on');
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
